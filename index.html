@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navidad para Danahi ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #24533f, #09251d 75%);
+  color: #fff5df;
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.snow {
+  position: fixed;
+  top: -10px;
+  color: white;
+  pointer-events: none;
+  animation: fall linear infinite;
+  z-index: 5;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+header {
+  padding: 55px 15px 25px;
+}
+
+h1 {
+  color: #e8c879;
+  font-size: clamp(30px, 7vw, 48px);
+  margin-bottom: 15px;
+  text-shadow: 0 0 20px #c69b45;
+}
+
+.subtitle {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #f5e9d2;
+}
+
+.names {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.name {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 17px 0;
+}
+
+.letter {
+  width: 42px;
+  height: 48px;
+  border: 1px solid #d9b66c;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #285941, #123526);
+  color: #f5d58b;
+  font-size: 22px;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 3px 12px #0005;
+}
+
+.letter:hover {
+  transform: translateY(-7px) scale(1.08);
+  background: #a52f38;
+  color: white;
+}
+
+.instruction {
+  color: #dfc99d;
+  margin: 15px;
+  font-style: italic;
+}
+
+.music {
+  display: inline-block;
+  margin: 15px auto 35px;
+  padding: 12px 22px;
+  border: 1px solid #d9b66c;
+  border-radius: 30px;
+  background: #a52f38;
+  color: white;
+  text-decoration: none;
+}
+
+footer {
+  padding: 35px 15px;
+  color: #e8c879;
+  line-height: 1.8;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  z-index: 10;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: linear-gradient(145deg, #f8eed9, #ead6b0);
+  color: #244432;
+  border: 3px solid #c9a65c;
+  border-radius: 18px;
+  padding: 35px 25px;
+  width: 100%;
+  max-width: 390px;
+  box-shadow: 0 0 35px #d5b76c66;
+  animation: appear .4s ease;
+}
+
+@keyframes appear {
+  from { transform: scale(.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-content h2 {
+  font-size: 48px;
+  color: #a52f38;
+  margin-bottom: 20px;
+}
+
+.modal-content p {
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+.close {
+  margin-top: 25px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 25px;
+  background: #a52f38;
+  color: white;
+  cursor: pointer;
+}
+
+.decoration {
+  color: #e8c879;
+  font-size: 25px;
+  margin: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="decoration">✦ ❄ ✦</div>
+  <h1>Feliz Navidad, Danahi ❤️</h1>
+  <p class="subtitle">
+    Esta Navidad quise regalarte algo diferente.<br>
+    Algo que no se envuelve en papel,<br>
+    sino que se guarda en el corazón.
+  </p>
+</header>
+
+<div class="decoration">🎄</div>
+
+<p class="instruction">
+  Toca cada letra y descubre lo que tengo para decirte...
+</p>
+
+<div class="names" id="names"></div>
+
+<a class="music"
+   href="https://www.youtube.com/results?search_query=Morat+Lo+poco+que+yo+quiero"
+   target="_blank" rel="noopener">
+   ♫ Nuestra canción ❤️
+</a>
+
+<footer>
+  <div class="decoration">❄ ❤️ ❄</div>
+  <p>Hecho con todo mi amor, para ti.</p>
+  <p>De: Alex ❤️</p>
+  <p>Navidad 2026</p>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="decoration">✦ ❤️ ✦</div>
+    <h2 id="modalLetter"></h2>
+    <p id="modalMessage"></p>
+    <button class="close" onclick="closeLetter()">Cerrar ❤️</button>
+  </div>
+</div>
+
+<script>
+const letters = [
+  {
+    name: "Danahi",
+    messages: [
+      "Desde que llegaste a mi vida, descubrí una felicidad que no sabía que me faltaba."
+    ]
+  },
+  {
+    name: "Natalia",
+    messages: [
+      "No necesito una Navidad perfecta, porque tenerte en mi vida ya hace que todo sea especial.",
+      "A tu lado, hasta los días más sencillos se convierten en recuerdos hermosos.",
+      "Tienes una forma de hacerme sonreír que nadie más podría igualar.",
+      "Amarte es uno de los regalos más bonitos que me ha dado la vida.",
+      "La alegría de verte feliz también se ha convertido en una de mis alegrías.",
+      "Imaginar un futuro contigo es uno de mis pensamientos favoritos.",
+      "Agradezco cada instante que puedo compartir contigo."
+    ]
+  },
+  {
+    name: "Gomez",
+    messages: [
+      "Guardo cada recuerdo contigo como un pequeño tesoro.",
+      "Ojalá nunca te falten motivos para sonreír.",
+      "Mi corazón siempre encontrará razones para elegirte.",
+      "Eres una persona maravillosa y quiero que nunca lo olvides.",
+      "Zambullirme en tu abrazo es uno de mis lugares favoritos."
+    ]
+  },
+  {
+    name: "Cruz",
+    messages: [
+      "Contigo quiero compartir muchas Navidades más.",
+      "Recuerda que siempre quiero apoyarte en tus sueños.",
+      "Un abrazo tuyo puede hacer que cualquier día mejore.",
+      "Zanjando cualquier duda: mi deseo de Navidad eres tú."
+    ]
+  }
+];
+
+const namesContainer = document.getElementById("names");
+
+letters.forEach((group, groupIndex) => {
+  const row = document.createElement("div");
+  row.className = "name";
+
+  [...group.name].forEach((letter, index) => {
+    const button = document.createElement("button");
+    button.className = "letter";
+    button.textContent = letter;
+
+    button.onclick = () => openLetter(
+      letter,
+      group.messages[index],
+      groupIndex,
+      index
+    );
+
+    row.appendChild(button);
+  });
+
+  namesContainer.appendChild(row);
+});
+
+function openLetter(letter, message, groupIndex, index) {
+  document.getElementById("modalLetter").textContent =
+    letter.toUpperCase() + " ❤️";
+
+  document.getElementById("modalMessage").textContent = message;
+
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeLetter() {
+  document.getElementById("modal").style.display = "none";
+}
+
+// Nieve navideña
+for (let i = 0; i < 35; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.animationDuration = (5 + Math.random() * 10) + "s";
+  snow.style.animationDelay = Math.random() * 8 + "s";
+  snow.style.fontSize = (8 + Math.random() * 12) + "px";
+  document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
