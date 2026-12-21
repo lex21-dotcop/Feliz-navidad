@@ -4,163 +4,184 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Navidad para Danahi ❤️</title>
+<title>Para Danahi ❤️ Navidad 2026</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:radial-gradient(circle at top,#285a42,#09251d 80%);
+ color:#fff5df;
+ font-family:Georgia,serif;
+ text-align:center;
+ min-height:100vh;
+ overflow-x:hidden;
 }
 
-body {
-  min-height: 100vh;
-  background: radial-gradient(circle at top, #24533f, #09251d 75%);
-  color: #fff5df;
-  font-family: Georgia, serif;
-  text-align: center;
-  overflow-x: hidden;
+header{padding:55px 15px 25px}
+
+h1{
+ color:#e8c879;
+ font-size:clamp(30px,7vw,48px);
+ text-shadow:0 0 20px #c69b45;
+ margin-bottom:18px;
 }
 
-.snow {
-  position: fixed;
-  top: -10px;
-  color: white;
-  pointer-events: none;
-  animation: fall linear infinite;
-  z-index: 5;
+.subtitle{font-size:17px;line-height:1.8}
+
+.decoration{color:#e8c879;font-size:25px;margin:18px}
+
+.instruction{color:#e8d5ad;font-style:italic;margin:20px}
+
+.names{max-width:550px;margin:30px auto;padding:15px}
+
+.name{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:9px;
+ margin:22px 0;
 }
 
-@keyframes fall {
-  to { transform: translateY(110vh) rotate(360deg); }
+.letter{
+ width:45px;
+ height:52px;
+ border:1px solid #d9b66c;
+ border-radius:9px;
+ background:linear-gradient(145deg,#285941,#123526);
+ color:#f5d58b;
+ font-family:Georgia,serif;
+ font-size:24px;
+ cursor:pointer;
+ transition:.3s;
+ box-shadow:0 3px 12px #0005;
 }
 
-header {
-  padding: 55px 15px 25px;
+.letter:hover{
+ transform:translateY(-6px);
+ background:#a52f38;
+ color:white;
 }
 
-h1 {
-  color: #e8c879;
-  font-size: clamp(30px, 7vw, 48px);
-  margin-bottom: 15px;
-  text-shadow: 0 0 20px #c69b45;
+.music{
+ display:inline-block;
+ margin:20px auto 35px;
+ padding:13px 25px;
+ border:1px solid #d9b66c;
+ border-radius:30px;
+ background:#a52f38;
+ color:white;
+ text-decoration:none;
 }
 
-.subtitle {
-  font-size: 17px;
-  line-height: 1.7;
-  color: #f5e9d2;
+footer{padding:35px 15px;color:#e8c879;line-height:2}
+
+.snow{
+ position:fixed;
+ top:-10px;
+ color:white;
+ pointer-events:none;
+ animation:fall linear infinite;
+ z-index:5;
 }
 
-.names {
-  max-width: 500px;
-  margin: 30px auto;
-  padding: 20px;
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
 }
 
-.name {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 17px 0;
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000c;
+ z-index:10;
+ justify-content:center;
+ align-items:center;
+ padding:15px;
 }
 
-.letter {
-  width: 42px;
-  height: 48px;
-  border: 1px solid #d9b66c;
-  border-radius: 9px;
-  background: linear-gradient(145deg, #285941, #123526);
-  color: #f5d58b;
-  font-size: 22px;
-  cursor: pointer;
-  transition: .3s;
-  box-shadow: 0 3px 12px #0005;
+.modal-content{
+ background:linear-gradient(145deg,#fff9ed,#eee0c5);
+ color:#304331;
+ border:3px double #c5a35c;
+ border-radius:12px;
+ width:100%;
+ max-width:760px;
+ max-height:88vh;
+ overflow-y:auto;
+ padding:35px clamp(20px,6vw,55px);
+ box-shadow:0 0 40px #d5b76c55;
+ animation:appear .4s ease;
+ text-align:left;
 }
 
-.letter:hover {
-  transform: translateY(-7px) scale(1.08);
-  background: #a52f38;
-  color: white;
+@keyframes appear{
+ from{transform:translateY(30px);opacity:0}
+ to{transform:translateY(0);opacity:1}
 }
 
-.instruction {
-  color: #dfc99d;
-  margin: 15px;
-  font-style: italic;
+.letter-top{text-align:center}
+
+.letter-top .ornament{
+ color:#ae873c;
+ font-size:25px;
 }
 
-.music {
-  display: inline-block;
-  margin: 15px auto 35px;
-  padding: 12px 22px;
-  border: 1px solid #d9b66c;
-  border-radius: 30px;
-  background: #a52f38;
-  color: white;
-  text-decoration: none;
+#modalLetter{
+ font-size:65px;
+ color:#a52f38;
+ margin:12px 0;
 }
 
-footer {
-  padding: 35px 15px;
-  color: #e8c879;
-  line-height: 1.8;
+#modalTitle{
+ text-align:center;
+ font-size:25px;
+ line-height:1.5;
+ color:#8b682f;
+ margin:12px 0 25px;
 }
 
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #000b;
-  z-index: 10;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+.gold-line{
+ width:75%;
+ margin:20px auto;
+ border:0;
+ border-top:1px solid #c5a35c;
 }
 
-.modal-content {
-  background: linear-gradient(145deg, #f8eed9, #ead6b0);
-  color: #244432;
-  border: 3px solid #c9a65c;
-  border-radius: 18px;
-  padding: 35px 25px;
-  width: 100%;
-  max-width: 390px;
-  box-shadow: 0 0 35px #d5b76c66;
-  animation: appear .4s ease;
+#modalMessage{
+ font-size:19px;
+ line-height:2;
+ white-space:pre-line;
+ text-align:justify;
 }
 
-@keyframes appear {
-  from { transform: scale(.7); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+.signature{
+ text-align:right;
+ color:#a52f38;
+ font-size:21px;
+ font-style:italic;
+ margin-top:28px;
 }
 
-.modal-content h2 {
-  font-size: 48px;
-  color: #a52f38;
-  margin-bottom: 20px;
+.close{
+ display:block;
+ margin:30px auto 0;
+ padding:12px 30px;
+ border:0;
+ border-radius:25px;
+ background:#a52f38;
+ color:white;
+ font-size:16px;
+ cursor:pointer;
 }
 
-.modal-content p {
-  font-size: 19px;
-  line-height: 1.8;
-}
+.close:hover{background:#79232c}
 
-.close {
-  margin-top: 25px;
-  padding: 10px 25px;
-  border: none;
-  border-radius: 25px;
-  background: #a52f38;
-  color: white;
-  cursor: pointer;
-}
-
-.decoration {
-  color: #e8c879;
-  font-size: 25px;
-  margin: 15px;
+@media(max-width:480px){
+ .letter{width:39px;height:46px;font-size:21px}
+ .modal-content{padding:25px 19px}
+ #modalMessage{font-size:17px;line-height:1.85}
+ #modalTitle{font-size:22px}
 }
 </style>
 </head>
@@ -168,133 +189,275 @@ footer {
 <body>
 
 <header>
-  <div class="decoration">✦ ❄ ✦</div>
-  <h1>Feliz Navidad, Danahi ❤️</h1>
-  <p class="subtitle">
-    Esta Navidad quise regalarte algo diferente.<br>
-    Algo que no se envuelve en papel,<br>
-    sino que se guarda en el corazón.
-  </p>
+ <div class="decoration">✦ ❄ ✦</div>
+ <h1>Feliz Navidad, Danahi ❤️</h1>
+ <p class="subtitle">
+ Esta Navidad preparé algo diferente para ti.<br>
+ Veintidós pequeñas puertas hacia todo lo que siento.<br>
+ Y detrás de cada una, una carta escrita con amor.
+ </p>
 </header>
 
 <div class="decoration">🎄</div>
 
 <p class="instruction">
-  Toca cada letra y descubre lo que tengo para decirte...
+ Toca cada letra y abre una de tus cartas...
 </p>
 
 <div class="names" id="names"></div>
 
 <a class="music"
-   href="https://www.youtube.com/results?search_query=Morat+Lo+poco+que+yo+quiero"
-   target="_blank" rel="noopener">
-   ♫ Nuestra canción ❤️
+ href="https://www.youtube.com/results?search_query=Morat+Lo+poco+que+yo+quiero"
+ target="_blank" rel="noopener">
+ ♫ Nuestra canción ❤️
 </a>
 
 <footer>
-  <div class="decoration">❄ ❤️ ❄</div>
-  <p>Hecho con todo mi amor, para ti.</p>
-  <p>De: Alex ❤️</p>
-  <p>Navidad 2026</p>
+ <div class="decoration">❄ ❤️ ❄</div>
+ <p>Con todo mi amor, para ti.</p>
+ <p>De: Alex ❤️</p>
+ <p>Navidad 2026</p>
 </footer>
 
 <div class="modal" id="modal">
-  <div class="modal-content">
-    <div class="decoration">✦ ❤️ ✦</div>
-    <h2 id="modalLetter"></h2>
-    <p id="modalMessage"></p>
-    <button class="close" onclick="closeLetter()">Cerrar ❤️</button>
+ <div class="modal-content">
+  <div class="letter-top">
+   <div class="ornament">✦ ❄ ✦</div>
+   <h2 id="modalLetter"></h2>
+   <div id="modalTitle"></div>
+   <hr class="gold-line">
   </div>
+
+  <div id="modalMessage"></div>
+
+  <div class="signature">
+   Con amor, Alex ❤️
+  </div>
+
+  <button class="close" onclick="closeLetter()">
+   Cerrar carta ❤️
+  </button>
+ </div>
 </div>
 
 <script>
 const letters = [
-  {
-    name: "Danahi",
-    messages: [
-      "Desde que llegaste a mi vida, descubrí una felicidad que no sabía que me faltaba."
-    ]
-  },
-  {
-    name: "Natalia",
-    messages: [
-      "No necesito una Navidad perfecta, porque tenerte en mi vida ya hace que todo sea especial.",
-      "A tu lado, hasta los días más sencillos se convierten en recuerdos hermosos.",
-      "Tienes una forma de hacerme sonreír que nadie más podría igualar.",
-      "Amarte es uno de los regalos más bonitos que me ha dado la vida.",
-      "La alegría de verte feliz también se ha convertido en una de mis alegrías.",
-      "Imaginar un futuro contigo es uno de mis pensamientos favoritos.",
-      "Agradezco cada instante que puedo compartir contigo."
-    ]
-  },
-  {
-    name: "Gomez",
-    messages: [
-      "Guardo cada recuerdo contigo como un pequeño tesoro.",
-      "Ojalá nunca te falten motivos para sonreír.",
-      "Mi corazón siempre encontrará razones para elegirte.",
-      "Eres una persona maravillosa y quiero que nunca lo olvides.",
-      "Zambullirme en tu abrazo es uno de mis lugares favoritos."
-    ]
-  },
-  {
-    name: "Cruz",
-    messages: [
-      "Contigo quiero compartir muchas Navidades más.",
-      "Recuerda que siempre quiero apoyarte en tus sueños.",
-      "Un abrazo tuyo puede hacer que cualquier día mejore.",
-      "Zanjando cualquier duda: mi deseo de Navidad eres tú."
-    ]
-  }
+{
+ name:"Danahi",
+ messages:[
+ ["De todas las casualidades, tú eres mi favorita",
+ `A veces pienso en lo curioso que es encontrar a una persona que, sin proponérselo, termina convirtiéndose en alguien tan importante. Llegaste a mi vida y poco a poco comenzaste a ocupar un espacio que hoy no cambiaría por nada.
+
+No sé si existen las casualidades perfectas, pero si tuviera que elegir una que agradezco todos los días, sería haberte conocido. Porque contigo descubrí que una sonrisa puede cambiarme el día y que una persona puede convertirse en un lugar al que siempre quiero regresar.
+
+No quiero que esta carta sea solamente un bonito mensaje navideño. Quiero que sea un recordatorio de lo feliz que me hace tenerte en mi vida. Gracias por existir y por permitirme compartir una parte de mi camino contigo.`]
+ ]
+},
+{
+ name:"Natalia",
+ messages:[
+ ["No hay sonrisa que prefiera más",
+ `Si alguna vez me preguntaran qué imagen me hace feliz, seguramente pensaría en tu sonrisa. Esa que aparece cuando estás contenta, cuando algo te causa gracia o cuando simplemente compartimos un momento juntos.
+
+Quizá no te das cuenta de cuánto puede significar para mí algo tan sencillo como verte sonreír. Hay días en los que uno necesita un motivo para sentirse mejor, y muchas veces tú terminas siendo ese motivo sin siquiera saberlo.
+
+Quiero seguir conociendo cada una de tus sonrisas, acompañarte en los días buenos y también en los difíciles. Nunca pienses que tienes que estar feliz todo el tiempo para ser especial para mí. Incluso en tus días grises, seguirás siendo alguien maravilloso a mis ojos.`],
+
+ ["Admiro mucho la persona que eres",
+ `Hay algo que quiero que sepas: no solamente me enamora lo que siento cuando estoy contigo, también admiro a la persona que eres.
+
+Me gusta que tengas tu propia manera de pensar, tus sueños, tus ideas y esa esencia que te hace diferente a cualquier otra persona. No quisiera cambiar tu forma de ser para convertirte en alguien que no eres. Quiero conocerte cada día más, descubrir nuevas cosas de ti y aprender a quererte también en esos pequeños detalles que todavía no conozco.
+
+Espero que nunca dudes de lo valiosa que eres. Mereces alcanzar tus sueños, sentirte orgullosa de ti misma y recibir todo el cariño bonito que existe. Y yo quiero ser alguien que te recuerde lo increíble que eres cuando tú misma lo olvides.`],
+
+ ["Tus ojos tienen algo especial",
+ `Podría intentar describir muchas cosas bonitas de ti, pero hay momentos en los que simplemente me quedo pensando en tus ojos.
+
+No es solamente su apariencia. Es lo que transmiten, la forma en que me miras y esa sensación tan bonita que aparece cuando nuestras miradas se encuentran. Hay cosas que no necesitan demasiadas palabras para sentirse, y creo que una mirada sincera puede decir muchísimo.
+
+Me gustaría que cuando me mires encuentres tranquilidad, cariño y la seguridad de que tienes a alguien que quiere verte bien. Porque si hay algo que deseo es que nunca tengas que esconder tu manera de ser conmigo.
+
+Tus ojos son una de esas pequeñas maravillas que podría contemplar durante muchísimo tiempo sin cansarme.`],
+
+ ["Quiero conocer todas tus versiones",
+ `Quiero conocerte cuando estás feliz, cuando estás emocionada por algo, cuando tienes mil cosas que contar y cuando simplemente necesitas silencio.
+
+También quiero conocerte cuando estás cansada, cuando algo no sale como esperabas o cuando tienes un día en el que nada parece estar bien. No quiero querer únicamente tus momentos perfectos. Quiero aprender a acompañarte en tu realidad, con tus emociones, tus cambios y tus días diferentes.
+
+No tienes que fingir conmigo ni aparentar que todo está bien. Me gustaría que puedas sentirte libre de ser tú misma.
+
+Porque enamorarse de alguien no debería significar querer solamente sus mejores momentos. Para mí también significa aprender a comprender, escuchar, respetar y permanecer con cariño.`],
+
+ ["Mi deseo más bonito esta Navidad",
+ `Esta Navidad podría pedir muchísimas cosas, pero hay un deseo que tiene un lugar muy especial en mi corazón: seguir compartiendo momentos contigo.
+
+Quiero que tengas una Navidad llena de tranquilidad, alegría y personas que te quieran de verdad. Quiero que sonrías, que disfrutes, que recibas abrazos y que nunca te falten motivos para sentirte agradecida por la vida.
+
+Y si pudiera pedir algo más, pediría que tengamos muchas oportunidades para seguir creando recuerdos juntos. No necesito que todo sea perfecto ni que cada día parezca una película romántica. Me basta con que podamos seguir eligiéndonos, cuidándonos y disfrutando de las pequeñas cosas.
+
+Eres uno de los regalos más bonitos que me ha dado la vida.`],
+
+ ["Gracias por hacerme sentir tanto",
+ `Quizá no siempre encuentre las palabras correctas para explicarte todo lo que siento, pero quiero que sepas que tu presencia significa muchísimo para mí.
+
+Gracias por cada conversación, por cada abrazo, por cada risa y por todos esos momentos que quizás para ti fueron pequeños, pero que yo guardo con muchísimo cariño.
+
+A veces uno no se da cuenta de cuánto puede influir una persona en su vida hasta que comienza a encontrarla en sus pensamientos durante el día. Y a mí me pasa contigo.
+
+No quiero dar por sentado ninguno de nuestros momentos. Quiero seguir valorando cada oportunidad de estar a tu lado y recordarte que eres alguien muy especial para mí. Gracias por formar parte de mi historia.`]
+ ]
+},
+{
+ name:"Gomez",
+ messages:[
+ ["Guardo nuestros recuerdos como tesoros",
+ `Hay momentos que uno quisiera guardar para siempre. No necesariamente tienen que ser grandes acontecimientos ni ocasiones especiales. A veces basta una conversación, una fotografía, una salida o un abrazo para crear un recuerdo que después nos hace sonreír.
+
+Yo guardo muchos de esos pequeños instantes contigo. Me gusta recordar cómo nos sentimos, las cosas que dijimos y hasta esos detalles que probablemente parecían insignificantes en ese momento.
+
+Quiero que sigamos llenando nuestra historia de recuerdos bonitos. Que dentro de muchos años podamos mirar hacia atrás y encontrar muchísimas razones para sonreír.
+
+Y si algún día olvidamos los detalles de alguna fecha, espero que nunca olvidemos lo bonito que fue compartirla juntos.`],
+
+ ["Ojalá pudiera verte como yo te veo",
+ `Me gustaría que por un momento pudieras mirarte a través de mis ojos. Quizá así comprenderías por qué pienso tantas cosas bonitas de ti.
+
+Verías a una mujer increíble, con una esencia propia, con una sonrisa que me encanta y con una manera de existir que hace que mis días tengan algo diferente.
+
+También verías todas esas pequeñas cosas que quizá tú no consideras especiales, pero que yo admiro muchísimo. No necesitas ser perfecta, ni cumplir expectativas imposibles, ni compararte con nadie.
+
+Para mí eres tú, con todo lo que te hace ser Danahi. Y eso es precisamente lo que me gusta. Nunca olvides que tienes un valor inmenso, incluso en aquellos días en los que te cueste reconocerlo.`],
+
+ ["Mi corazón te elige",
+ `Hay algo que quiero decirte sin rodeos: entre tantas personas que existen en este mundo, mi corazón encontró en ti a alguien a quien quiere cuidar y querer profundamente.
+
+No significa que todos los días serán sencillos ni que nunca tendremos diferencias. Significa que quiero aprender a construir algo bonito contigo, con paciencia, respeto, comunicación y mucho cariño.
+
+No quiero que mis palabras se queden únicamente en promesas bonitas. Quiero que también puedas reconocer lo que siento en mis acciones, en mi manera de escucharte y en el interés que tengo por verte feliz.
+
+Elegirte también significa valorar quién eres y respetar tus propios sueños. Y hoy, una vez más, quiero decirte que me encanta tenerte en mi vida.`],
+
+ ["Eres suficiente tal como eres",
+ `Nunca quisiera que sintieras que tienes que convertirte en otra persona para merecer amor. No necesitas cambiar tu personalidad, ocultar tus emociones ni intentar ser perfecta.
+
+Me gusta la persona que eres y quiero que puedas sentirte cómoda siendo auténtica conmigo. Si tienes miedo, podemos hablarlo. Si tienes dudas, podemos escucharnos. Si necesitas tiempo, quiero respetarlo.
+
+Tu valor no depende de tu apariencia, de tus logros ni de lo que otras personas opinen de ti. Eres importante simplemente por ser tú.
+
+Ojalá esta carta pueda recordarte algo que considero fundamental: mereces cariño sincero, respeto, tranquilidad y alguien que se alegre de verte crecer.`],
+
+ ["Siempre habrá un motivo para agradecerte",
+ `Quiero agradecerte por las cosas que haces, incluso por aquellas que probablemente no notas.
+
+Por tu tiempo, por tu cariño, por permitirme conocerte, por las veces que me haces reír y por cada oportunidad en la que compartimos algo de nuestras vidas.
+
+No quiero acostumbrarme tanto a tenerte cerca que termine olvidando lo especial que es. Prefiero detenerme de vez en cuando y recordar que compartir mi vida contigo es algo que valoro muchísimo.
+
+Gracias por ser parte de mis días y por permitirme ser parte de los tuyos. Espero que esta Navidad te devuelva multiplicada toda la alegría que tantas veces me regalas.`]
+ ]
+},
+{
+ name:"Cruz",
+ messages:[
+ ["Contigo quiero imaginar el futuro",
+ `Cuando pienso en el futuro, no pretendo conocer todos los detalles de lo que sucederá. La vida puede sorprendernos de muchas maneras y seguramente tendremos caminos que todavía no imaginamos.
+
+Pero hay algo bonito en pensar que podremos seguir compartiendo experiencias, aprendiendo juntos y construyendo recuerdos nuevos.
+
+Me gustaría verte cumplir tus sueños, celebrar tus logros y acompañarte en esos momentos en los que necesites un abrazo. También quiero que cada uno pueda crecer como persona sin dejar de cuidar aquello que compartimos.
+
+No sé cuántas Navidades nos esperan, pero sí sé que me haría muy feliz poder compartir muchas de ellas contigo. Ese es uno de mis pensamientos más bonitos.`],
+
+ ["Quiero ser tu apoyo",
+ `Quiero que sepas que tus sueños me importan. Todo aquello que deseas conseguir, las metas que te emocionan y los proyectos que guardas en tu corazón merecen ser tomados en serio.
+
+Nunca quisiera que sintieras que tienes que renunciar a lo que quieres para hacerme espacio en tu vida. Al contrario, me gustaría verte crecer, avanzar y convertirte en todo aquello que sueñas ser.
+
+Si alguna vez las cosas se ponen difíciles, quiero poder escucharte y recordarte lo capaz que eres. No siempre tendré todas las respuestas, pero puedo ofrecerte mi compañía, mi paciencia y mis ganas de verte bien.
+
+Me hace ilusión imaginarte cumpliendo cada uno de tus sueños. Quiero aplaudirte en cada logro, por pequeño que parezca.`],
+
+ ["Una Navidad y muchos recuerdos más",
+ `Hoy quiero desearte una Navidad hermosa, de esas que se recuerdan por la calidez de los abrazos y por la felicidad de compartir con las personas que queremos.
+
+Espero que esta fecha te regale momentos tranquilos, sonrisas sinceras y mucha ilusión. Y quiero que sepas que, entre todos los recuerdos que me gustaría seguir creando, los que comparto contigo tienen un lugar muy especial.
+
+Quizá algún día volvamos a leer estas cartas y nos riamos de cómo empezó esta pequeña sorpresa. O quizá descubramos que aquellas palabras fueron el comienzo de muchas otras historias bonitas.
+
+Por ahora solamente quiero decirte que te amo, que estoy muy feliz de tenerte y que deseo de corazón que seas inmensamente feliz.`],
+
+ ["Mi regalo eres tú",
+ `Si tuviera que explicar por qué preparé estas cartas, diría que quería regalarte algo que no se terminara cuando acabaras de abrirlo.
+
+Quería dejarte palabras que pudieras volver a leer, pensamientos que te acompañaran y pequeños recordatorios de lo importante que eres para mí.
+
+No hay papel, caja ni envoltorio que pueda contener exactamente todo lo que siento. Por eso elegí estas veintidós cartas: para intentar expresarte de distintas maneras algo que a veces me cuesta resumir.
+
+Y al final, después de todas estas palabras, hay una sola cosa que quiero que recuerdes: no necesitaba encontrar un regalo extraordinario para demostrarte cuánto te amo. Solamente quería hacer algo con todo mi corazón, pensando en ti.
+
+Feliz Navidad, mi Danahi. ❤️`]
+ ]
+}
 ];
 
-const namesContainer = document.getElementById("names");
+const container = document.getElementById("names");
 
 letters.forEach((group, groupIndex) => {
-  const row = document.createElement("div");
-  row.className = "name";
+ const row = document.createElement("div");
+ row.className = "name";
 
-  [...group.name].forEach((letter, index) => {
-    const button = document.createElement("button");
-    button.className = "letter";
-    button.textContent = letter;
+ [...group.name].forEach((letter,index) => {
+  const button = document.createElement("button");
+  button.className = "letter";
+  button.textContent = letter;
+  button.setAttribute("aria-label","Abrir carta "+letter);
 
-    button.onclick = () => openLetter(
-      letter,
-      group.messages[index],
-      groupIndex,
-      index
-    );
+  button.onclick = () => openLetter(
+   letter,
+   group.messages[index]
+  );
 
-    row.appendChild(button);
-  });
+  row.appendChild(button);
+ });
 
-  namesContainer.appendChild(row);
+ container.appendChild(row);
 });
 
-function openLetter(letter, message, groupIndex, index) {
-  document.getElementById("modalLetter").textContent =
-    letter.toUpperCase() + " ❤️";
+function openLetter(letter, content) {
+ document.getElementById("modalLetter").textContent =
+  letter.toUpperCase()+" ❤️";
 
-  document.getElementById("modalMessage").textContent = message;
+ document.getElementById("modalTitle").textContent =
+  content[0];
 
-  document.getElementById("modal").style.display = "flex";
+ document.getElementById("modalMessage").textContent =
+  content[1];
+
+ document.getElementById("modal").style.display="flex";
 }
 
 function closeLetter() {
-  document.getElementById("modal").style.display = "none";
+ document.getElementById("modal").style.display="none";
 }
 
+document.getElementById("modal").addEventListener("click",e=>{
+ if(e.target.id==="modal") closeLetter();
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape") closeLetter();
+});
+
 // Nieve navideña
-for (let i = 0; i < 35; i++) {
-  const snow = document.createElement("div");
-  snow.className = "snow";
-  snow.textContent = "❄";
-  snow.style.left = Math.random() * 100 + "vw";
-  snow.style.animationDuration = (5 + Math.random() * 10) + "s";
-  snow.style.animationDelay = Math.random() * 8 + "s";
-  snow.style.fontSize = (8 + Math.random() * 12) + "px";
-  document.body.appendChild(snow);
+for(let i=0;i<35;i++){
+ const snow=document.createElement("div");
+ snow.className="snow";
+ snow.textContent="❄";
+ snow.style.left=Math.random()*100+"vw";
+ snow.style.animationDuration=(5+Math.random()*10)+"s";
+ snow.style.animationDelay=Math.random()*8+"s";
+ snow.style.fontSize=(8+Math.random()*12)+"px";
+ document.body.appendChild(snow);
 }
 </script>
 
