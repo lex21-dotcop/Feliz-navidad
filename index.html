@@ -148,11 +148,41 @@ footer{padding:35px 15px;color:#e8c879;line-height:2}
  border-top:1px solid #c5a35c;
 }
 
+.modal-content{
+ background:linear-gradient(145deg,#fff9ed,#eee0c5);
+ color:#304331;
+ border:3px double #c5a35c;
+ border-radius:12px;
+ width:min(96vw,1050px);
+ max-width:1050px;
+ max-height:94vh;
+ overflow-y:auto;
+ padding:45px clamp(25px,7vw,85px);
+ box-shadow:0 0 40px #d5b76c55;
+ animation:appear .4s ease;
+ text-align:left;
+}
+
 #modalMessage{
- font-size:19px;
- line-height:2;
+ font-size:21px;
+ line-height:2.1;
  white-space:pre-line;
  text-align:justify;
+}
+
+.letter:disabled{
+ opacity:.35;
+ cursor:not-allowed;
+ filter:grayscale(1);
+}
+
+.letter:disabled::after{
+ content:" 🔒";
+ font-size:10px;
+}
+
+.letter:disabled:hover{
+ transform:none;
 }
 
 .signature{
