@@ -488,64 +488,113 @@ Feliz Navidad, mi Danahi. ❤️`]
 }
 ];
 
+
 const container = document.getElementById("names");
 
+let unlockedIndex = 0;
+let currentIndex = -1;
+let allButtons = [];
+
+const allLetters = [];
+
 letters.forEach((group, groupIndex) => {
- const row = document.createElement("div");
- row.className = "name";
-
- [...group.name].forEach((letter,index) => {
-  const button = document.createElement("button");
-  button.className = "letter";
-  button.textContent = letter;
-  button.setAttribute("aria-label","Abrir carta "+letter);
-
-  button.onclick = () => openLetter(
-   letter,
-   group.messages[index]
-  );
-
-  row.appendChild(button);
- });
-
- container.appendChild(row);
+  [...group.name].forEach((letter, index) => {
+    allLetters.push({
+      letter,
+      content: group.messages[index],
+      groupIndex,
+      index
+    });
+  });
 });
 
-function openLetter(letter, content) {
- document.getElementById("modalLetter").textContent =
-  letter.toUpperCase()+" ❤️";
+allLetters.forEach((item, flatIndex) => {
+  const row = container.querySelector(
+    `.name[data-group="${item.groupIndex}"]`
+  );
 
- document.getElementById("modalTitle").textContent =
-  content[0];
+  if (!row) {
+    let newRow = document.createElement("div");
+    newRow.className = "name";
+    newRow.dataset.group = item.groupIndex;
+    container.appendChild(newRow);
+  }
 
- document.getElementById("modalMessage").textContent =
-  content[1];
+  const targetRow = container.querySelector(
+    `.name[data-group="${item.groupIndex}"]`
+  );
 
- document.getElementById("modal").style.display="flex";
+  const button = document.createElement("button");
+  button.className = "letter";
+  button.textContent = item.letter;
+  button.disabled = flatIndex > unlockedIndex;
+
+  button.onclick = () => {
+    if (button.disabled) return;
+    openLetter(item, flatIndex);
+  };
+
+  targetRow.appendChild(button);
+  allButtons.push(button);
+});
+
+function updateLocks() {
+  allButtons.forEach((button, index) => {
+    button.disabled = index > unlockedIndex;
+  });
+}
+
+function openLetter(item, index) {
+  currentIndex = index;
+
+  document.getElementById("modalLetter").textContent =
+    item.letter.toUpperCase() + " ❤️";
+
+  document.getElementById("modalTitle").textContent =
+    item.content[0];
+
+  document.getElementById("modalMessage").textContent =
+    item.content[1];
+
+  document.getElementById("modal").style.display = "flex";
 }
 
 function closeLetter() {
- document.getElementById("modal").style.display="none";
+  if (currentIndex !== -1) {
+    unlockedIndex = Math.max(
+      unlockedIndex,
+      currentIndex + 1
+    );
+  }
+
+  document.getElementById("modal").style.display = "none";
+  currentIndex = -1;
+
+  updateLocks();
 }
 
-document.getElementById("modal").addEventListener("click",e=>{
- if(e.target.id==="modal") closeLetter();
+document.getElementById("modal").addEventListener("click", e => {
+  if (e.target.id === "modal") closeLetter();
 });
 
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape") closeLetter();
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeLetter();
 });
 
 // Nieve navideña
-for(let i=0;i<35;i++){
- const snow=document.createElement("div");
- snow.className="snow";
- snow.textContent="❄";
- snow.style.left=Math.random()*100+"vw";
- snow.style.animationDuration=(5+Math.random()*10)+"s";
- snow.style.animationDelay=Math.random()*8+"s";
- snow.style.fontSize=(8+Math.random()*12)+"px";
- document.body.appendChild(snow);
+for (let i = 0; i < 35; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.animationDuration =
+    (5 + Math.random() * 10) + "s";
+  snow.style.animationDelay =
+    Math.random() * 8 + "s";
+  snow.style.fontSize =
+    (8 + Math.random() * 12) + "px";
+
+  document.body.appendChild(snow);
 }
 </script>
 
