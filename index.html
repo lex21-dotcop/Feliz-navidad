@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -213,6 +212,43 @@ footer{padding:35px 15px;color:#e8c879;line-height:2}
  #modalMessage{font-size:17px;line-height:1.85}
  #modalTitle{font-size:22px}
 }
+
+/* Preguntas para desbloquear las cartas */
+.quiz-content{
+  background:linear-gradient(145deg,#fff9ed,#eee0c5);
+  color:#304331;
+  border:3px double #c5a35c;
+  border-radius:16px;
+  width:min(94vw,680px);
+  max-height:92vh;
+  overflow-y:auto;
+  padding:clamp(24px,5vw,42px);
+  box-shadow:0 0 40px #d5b76c66;
+  text-align:center;
+  animation:appear .35s ease;
+}
+.quiz-ornament{color:#ae873c;font-size:25px;margin-bottom:10px}
+.quiz-kicker{color:#9b783e;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+#quizTitle{font-size:clamp(22px,4vw,30px);line-height:1.45;color:#76552c;margin:15px 0 24px}
+.quiz-options{display:grid;gap:12px}
+.quiz-option{
+  width:100%;padding:16px 18px;border:1px solid #c5a35c;border-radius:12px;
+  background:#fffdf7;color:#344936;font-family:Georgia,serif;font-size:17px;
+  line-height:1.5;text-align:left;cursor:pointer;transition:.2s;
+}
+.quiz-option:hover{background:#f3e7cd;transform:translateY(-2px)}
+.quiz-option:disabled{opacity:.55;cursor:not-allowed;transform:none}
+#quizFeedback{min-height:48px;margin-top:18px;color:#8b682f;font-size:15px;line-height:1.6}
+.quiz-close{
+  margin-top:14px;padding:10px 24px;border:1px solid #a8874b;border-radius:24px;
+  background:transparent;color:#76552c;font-family:Georgia,serif;font-size:15px;cursor:pointer;
+}
+.quiz-close:hover{background:#eee0c5}
+@media(max-width:480px){
+ .quiz-option{font-size:15px;padding:14px}
+ #quizTitle{font-size:22px}
+}
+
 </style>
 </head>
 
@@ -248,6 +284,18 @@ footer{padding:35px 15px;color:#e8c879;line-height:2}
  <p>De: Alex ❤️</p>
  <p>Navidad 2026</p>
 </footer>
+
+
+<div class="modal" id="quizModal">
+  <div class="quiz-content">
+    <div class="quiz-ornament">✦ ❄ ✦</div>
+    <div class="quiz-kicker" id="quizKicker">Un recuerdo nuestro</div>
+    <h2 id="quizTitle"></h2>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div id="quizFeedback" aria-live="polite"></div>
+    <button class="quiz-close" onclick="closeQuiz()">Volver a las cartas</button>
+  </div>
+</div>
 
 <div class="modal" id="modal">
  <div class="modal-content">
@@ -488,15 +536,213 @@ Feliz Navidad, mi Danahi. ❤️`]
 }
 ];
 
+const questions = [
+  {
+    "question": "¿Dónde fue la primera vez que nos vimos?",
+    "options": [
+      "En la plaza, donde empezó uno de nuestros recuerdos.",
+      "En la farmacia, donde la vida nos hizo coincidir."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "¿Qué día nos vimos por primera vez?",
+    "options": [
+      "El 18 de junio, una fecha bonita.",
+      "El 20 de junio, el día de nuestro primer encuentro."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "¿Cuál fue el primer lugar al que fuimos juntos?",
+    "options": [
+      "Un restaurante, para compartir algo rico.",
+      "La plaza, donde empezamos a crear recuerdos."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "¿Cómo comenzó nuestra historia?",
+    "options": [
+      "Con un match y un hola que lo cambió todo.",
+      "Con una conversación inesperada en la farmacia."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "¿Quién dio el primer paso para acercarse al otro?",
+    "options": [
+      "Alex, que fue a buscar a Danahi.",
+      "Danahi, que se animó a ir a ver a Alex."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "¿Qué hicimos primero cuando estuvimos juntos?",
+    "options": [
+      "Intercambiamos unas palabras y después compartimos algo para comer.",
+      "Salimos a pasear y nos reímos durante un buen rato."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "¿Dónde fue nuestra primera fotografía juntos?",
+    "options": [
+      "En la plaza, en una foto espontánea.",
+      "En Carnitas, recreando aquel trend que quedó para el recuerdo."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "¿Qué día quedó marcado con nuestro primer beso?",
+    "options": [
+      "El 27 de junio, el día de nuestro primer beso.",
+      "El 30 de junio, una fecha que también podría ser especial."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "¿Cuál fue uno de nuestros momentos más divertidos?",
+    "options": [
+      "Cuando se nos cayó la comida y terminamos riéndonos.",
+      "Cuando nos golpeamos sin querer y no pudimos parar de reír."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "¿Qué canción nos recuerda especialmente a nuestra relación?",
+    "options": [
+      "“A dónde vamos”, una canción para recordar.",
+      "“Lo poco que yo quiero”, nuestra canción especial."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "¿Cuál fue nuestro primer regalo como pareja?",
+    "options": [
+      "Un libro y una fotografía de nosotros.",
+      "Una caja girasol, preparada con mucho cariño."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "¿Qué regalo recibió Alex que más lo emocionó?",
+    "options": [
+      "El cuadro de Messi, un detalle muy especial.",
+      "Todos los regalos, porque cada uno tuvo un significado."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "¿Qué día celebramos nuestro aniversario cada mes?",
+    "options": [
+      "El día 18, una fecha que podríamos recordar.",
+      "El día 12, nuestro día de cada mes."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "¿Cuál es el apodo cariñoso que más utilizamos?",
+    "options": [
+      "Bebé, una palabra llena de ternura.",
+      "Amor, una palabra que nos sale del corazón."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "¿Qué comida o lugar se convirtió en uno de nuestros recuerdos especiales?",
+    "options": [
+      "Muito Boom, otro lugar para recordar.",
+      "Carnitas, donde compartimos momentos muy nuestros."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "¿Cuál fue uno de nuestros primeros planes juntos?",
+    "options": [
+      "Ir a una discoteca y disfrutar la noche.",
+      "Ir juntos a San Pedro y sumar una aventura."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "¿Qué pasó en aquel momento en que nos miramos fijamente a los ojos?",
+    "options": [
+      "Nos miramos, nos acercamos y nos besamos.",
+      "Nos dimos un abrazo y seguimos conversando."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "¿Qué parte de tu cuerpo le gusta más a Alex?",
+    "options": [
+      "Solamente tu carita, que le encanta.",
+      "Todo de tu perfecto cuerpo, porque para Alex eres una diosa."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "¿A qué jugamos durante nuestra visita a San Pedro?",
+    "options": [
+      "A la pistola, tirando cajitas y divirtiéndonos juntos.",
+      "A los futbolines, compartiendo una partida."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "¿Qué contenía la página especial que Alex preparó para Danahi?",
+    "options": [
+      "Solamente algunos de los momentos más importantes.",
+      "Toda nuestra historia, porque cada recuerdo merece un lugar."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "¿Qué grupo musical ocupa un lugar especial en nuestra historia?",
+    "options": [
+      "Reik, con sus canciones románticas.",
+      "Morat, con la canción que forma parte de nuestra historia."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "¿Qué detalle acompañaba la sorpresa de los 24 frasquitos?",
+    "options": [
+      "Un código QR para descubrir una sorpresa especial.",
+      "Una fotografía grande enmarcada."
+    ],
+    "correct": 0
+  }
+];
 
 const container = document.getElementById("names");
-
-let unlockedIndex = 0;
 let currentIndex = -1;
 let allButtons = [];
+const unlockedThisVisit = new Set();
+let activeQuizIndex = -1;
+let countdownInterval = null;
+const LOCKOUT_MS = 5 * 60 * 1000;
+const LOCKOUT_KEY = "danahiChristmasQuizLockouts2026";
+
+function getLockouts(){
+  try { return JSON.parse(localStorage.getItem(LOCKOUT_KEY) || "{}"); }
+  catch(e) { return {}; }
+}
+function saveLockouts(lockouts){
+  localStorage.setItem(LOCKOUT_KEY, JSON.stringify(lockouts));
+}
+function getRemainingMs(index){
+  const lockouts = getLockouts();
+  return Math.max(0, Number(lockouts[index] || 0) - Date.now());
+}
+function formatTime(ms){
+  const total = Math.ceil(ms / 1000);
+  const minutes = Math.floor(total / 60);
+  const seconds = total % 60;
+  return `${minutes}:${String(seconds).padStart(2,"0")}`;
+}
 
 const allLetters = [];
-
 letters.forEach((group, groupIndex) => {
   [...group.name].forEach((letter, index) => {
     allLetters.push({
@@ -508,77 +754,150 @@ letters.forEach((group, groupIndex) => {
   });
 });
 
+if (allLetters.length !== 22 || questions.length !== 22) {
+  console.error("La página necesita exactamente 22 cartas y 22 preguntas.");
+}
+
 allLetters.forEach((item, flatIndex) => {
-  const row = container.querySelector(
-    `.name[data-group="${item.groupIndex}"]`
-  );
-
+  let row = container.querySelector(`.name[data-group="${item.groupIndex}"]`);
   if (!row) {
-    let newRow = document.createElement("div");
-    newRow.className = "name";
-    newRow.dataset.group = item.groupIndex;
-    container.appendChild(newRow);
+    row = document.createElement("div");
+    row.className = "name";
+    row.dataset.group = item.groupIndex;
+    container.appendChild(row);
   }
-
-  const targetRow = container.querySelector(
-    `.name[data-group="${item.groupIndex}"]`
-  );
 
   const button = document.createElement("button");
   button.className = "letter";
+  button.type = "button";
   button.textContent = item.letter;
-  button.disabled = flatIndex > unlockedIndex;
-
+  button.setAttribute("aria-label", `Carta ${flatIndex + 1}, ${item.letter}`);
+  button.disabled = false;
   button.onclick = () => {
-    if (button.disabled) return;
-    openLetter(item, flatIndex);
+    if (unlockedThisVisit.has(flatIndex)) {
+      openLetter(item, flatIndex);
+    } else {
+      openQuiz(flatIndex);
+    }
   };
-
-  targetRow.appendChild(button);
+  row.appendChild(button);
   allButtons.push(button);
 });
 
-function updateLocks() {
-  allButtons.forEach((button, index) => {
-    button.disabled = index > unlockedIndex;
+function openQuiz(index){
+  activeQuizIndex = index;
+  const q = questions[index];
+  document.getElementById("quizKicker").textContent =
+    `Carta ${index + 1} de 22 · Un recuerdo nuestro`;
+  document.getElementById("quizTitle").textContent = q.question;
+  const options = document.getElementById("quizOptions");
+  options.innerHTML = "";
+  document.getElementById("quizFeedback").textContent = "";
+
+  q.options.forEach((option, optionIndex) => {
+    const button = document.createElement("button");
+    button.className = "quiz-option";
+    button.type = "button";
+    button.textContent = `${optionIndex === 0 ? "A" : "B"} · ${option}`;
+    button.onclick = () => checkAnswer(optionIndex);
+    options.appendChild(button);
   });
+
+  document.getElementById("quizModal").style.display = "flex";
+  updateQuizLockout();
+}
+function checkAnswer(optionIndex){
+  if (activeQuizIndex < 0) return;
+  if (getRemainingMs(activeQuizIndex) > 0) {
+    updateQuizLockout();
+    return;
+  }
+
+  const q = questions[activeQuizIndex];
+  const feedback = document.getElementById("quizFeedback");
+  if (optionIndex === q.correct) {
+    const index = activeQuizIndex;
+    unlockedThisVisit.add(index);
+    allButtons[index].classList.add("opened");
+    feedback.textContent = "¡Lo recordaste, mi amor! ❤️ Esta carta es para ti...";
+    document.querySelectorAll(".quiz-option").forEach(b => b.disabled = true);
+    window.setTimeout(() => {
+      closeQuiz();
+      openLetter(allLetters[index], index);
+    }, 850);
+  } else {
+    const lockouts = getLockouts();
+    lockouts[activeQuizIndex] = Date.now() + LOCKOUT_MS;
+    saveLockouts(lockouts);
+    document.querySelectorAll(".quiz-option").forEach(b => b.disabled = true);
+    updateQuizLockout();
+  }
+}
+function updateQuizLockout(){
+  if (activeQuizIndex < 0) return;
+  const feedback = document.getElementById("quizFeedback");
+  const remaining = getRemainingMs(activeQuizIndex);
+  const optionButtons = document.querySelectorAll(".quiz-option");
+
+  if (countdownInterval) {
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+  }
+
+  if (remaining > 0) {
+    optionButtons.forEach(b => b.disabled = true);
+    feedback.textContent =
+      `Esta vez no era esa respuesta. ❤️ Vuelve a intentarlo en ${formatTime(remaining)}.`;
+    countdownInterval = window.setInterval(() => {
+      const left = getRemainingMs(activeQuizIndex);
+      if (left <= 0) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+        optionButtons.forEach(b => b.disabled = false);
+        feedback.textContent = "Ya puedes intentarlo otra vez. Confía en tus recuerdos. ❤️";
+      } else {
+        feedback.textContent =
+          `Esta vez no era esa respuesta. ❤️ Vuelve a intentarlo en ${formatTime(left)}.`;
+      }
+    }, 250);
+  } else {
+    optionButtons.forEach(b => b.disabled = false);
+    feedback.textContent = "";
+  }
+}
+function closeQuiz(){
+  document.getElementById("quizModal").style.display = "none";
+  activeQuizIndex = -1;
+  if (countdownInterval) {
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+  }
 }
 
 function openLetter(item, index) {
   currentIndex = index;
-
   document.getElementById("modalLetter").textContent =
     item.letter.toUpperCase() + " ❤️";
-
-  document.getElementById("modalTitle").textContent =
-    item.content[0];
-
-  document.getElementById("modalMessage").textContent =
-    item.content[1];
-
+  document.getElementById("modalTitle").textContent = item.content[0];
+  document.getElementById("modalMessage").textContent = item.content[1];
   document.getElementById("modal").style.display = "flex";
 }
-
 function closeLetter() {
-  if (currentIndex !== -1) {
-    unlockedIndex = Math.max(
-      unlockedIndex,
-      currentIndex + 1
-    );
-  }
-
   document.getElementById("modal").style.display = "none";
   currentIndex = -1;
-
-  updateLocks();
 }
 
 document.getElementById("modal").addEventListener("click", e => {
   if (e.target.id === "modal") closeLetter();
 });
-
+document.getElementById("quizModal").addEventListener("click", e => {
+  if (e.target.id === "quizModal") closeQuiz();
+});
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") closeLetter();
+  if (e.key === "Escape") {
+    closeLetter();
+    closeQuiz();
+  }
 });
 
 // Nieve navideña
@@ -587,15 +906,12 @@ for (let i = 0; i < 35; i++) {
   snow.className = "snow";
   snow.textContent = "❄";
   snow.style.left = Math.random() * 100 + "vw";
-  snow.style.animationDuration =
-    (5 + Math.random() * 10) + "s";
-  snow.style.animationDelay =
-    Math.random() * 8 + "s";
-  snow.style.fontSize =
-    (8 + Math.random() * 12) + "px";
-
+  snow.style.animationDuration = (5 + Math.random() * 10) + "s";
+  snow.style.animationDelay = Math.random() * 8 + "s";
+  snow.style.fontSize = (8 + Math.random() * 12) + "px";
   document.body.appendChild(snow);
 }
+
 </script>
 
 </body>
